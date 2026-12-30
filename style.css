@@ -14,8 +14,28 @@ main {
 	background: #fff;
 	border-radius: 12px;
 }
-.scroll:focus-visible {
+:focus-visible {
 	outline: 3px solid #0071e3;
+}
+.bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: end;
+	gap: 1rem;
+	margin: 1rem 0;
+}
+label {
+	display: grid;
+	gap: 0.25rem;
+}
+input,
+select,
+button {
+	font: inherit;
+	padding: 0.5rem 0.75rem;
+	border: 1px solid #86868b;
+	border-radius: 8px;
+	background: #fff;
 }
 table {
 	width: 100%;

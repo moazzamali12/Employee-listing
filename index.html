@@ -11,6 +11,28 @@
 		<main>
 			<h1>Employees</h1>
 			<p id="message" role="status"></p>
+
+			<div class="bar">
+				<label>Search name <input id="search" type="search" /></label>
+				<label
+					>Department
+					<select id="department">
+						<option value="">All</option>
+						<option>IT</option>
+						<option>HR</option>
+						<option>Sales</option>
+					</select>
+				</label>
+				<label
+					>Sort by
+					<select id="sort">
+						<option value="id">ID</option>
+						<option value="name">Name</option>
+						<option value="salary">Salary (low to high)</option>
+					</select>
+				</label>
+			</div>
+
 			<div class="scroll" tabindex="0" role="region" aria-label="Employee table">
 				<table>
 					<caption>
@@ -28,6 +50,12 @@
 					</thead>
 					<tbody id="employee-body"></tbody>
 				</table>
+			</div>
+
+			<div class="bar">
+				<button type="button" id="prev">Previous</button>
+				<span id="page-info" aria-live="polite"></span>
+				<button type="button" id="next">Next</button>
 			</div>
 		</main>
 	</body>
