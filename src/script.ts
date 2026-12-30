@@ -35,4 +35,23 @@ function render(list: Employee[]): void {
 	});
 }
 
-getEmployees().then(render);
+function showMessage(text: string): void {
+	const message = document.querySelector("#message");
+	if (message) message.textContent = text;
+}
+
+// Full list received from the server
+let employees: Employee[] = [];
+
+async function loadEmployees(): Promise<void> {
+	showMessage("Loading employees...");
+	try {
+		employees = await getEmployees();
+		render(employees);
+		showMessage(employees.length ? "" : "No employees found.");
+	} catch {
+		showMessage("Could not load employees. Check that the API is running, then refresh.");
+	}
+}
+
+loadEmployees();
