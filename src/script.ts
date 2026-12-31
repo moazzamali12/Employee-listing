@@ -1,4 +1,12 @@
-import { getEmployees, type Employee } from "./api";
+import {
+	createEmployee,
+	deleteEmployee,
+	getEmployees,
+	updateEmployee,
+	type DepartmentName,
+	type Employee,
+	type EmployeeStatus,
+} from "./api";
 
 //pure utility functions
 function getCity(employee: Employee): string {
@@ -30,6 +38,12 @@ function render(list: Employee[]): void {
 			cell.textContent = String(value);
 			row.append(cell);
 		});
+		const actions = document.createElement("td");
+		actions.append(
+			createButton("Edit", employee.name, () => startEdit(employee)),
+			createButton("Delete", employee.name, () => removeEmployee(employee)),
+		);
+		row.append(actions);
 
 		body.append(row);
 	});
@@ -94,6 +108,67 @@ function setupControls(): void {
 		showPage();
 	});
 }
+
+const form = document.querySelector("form")!;
+const saveButton = form.querySelector("button")!;
+const field = (id: string) => document.querySelector<HTMLInputElement>(id)!;
+
+// 0 means adding, otherwise the id being edited
+let editingId = 0;
+
+function createButton(text: string, name: string, onClick: () => void): HTMLButtonElement {
+	const button = document.createElement("button");
+	button.type = "button";
+	button.textContent = text;
+	button.ariaLabel = `${text} ${name}`;
+	button.onclick = onClick;
+	return button;
+}
+
+function startEdit(employee: Employee): void {
+	editingId = employee.id;
+	field("#emp-name").value = employee.name;
+	field("#emp-department").value = employee.department;
+	field("#emp-status").value = employee.status;
+	field("#emp-salary").value = String(employee.salary);
+	field("#emp-name").focus();
+}
+
+// Used for add, update and delete
+async function saveChange(change: () => Promise<unknown>): Promise<void> {
+	saveButton.disabled = true;
+	showMessage("Saving...");
+	try {
+		await change();
+		employees = await getEmployees();
+		form.reset();
+		showPage();
+	} catch {
+		showMessage("Something went wrong. Please try again.");
+	} finally {
+		saveButton.disabled = false;
+	}
+}
+
+function removeEmployee(employee: Employee): void {
+	if (confirm(`Delete ${employee.name}?`)) saveChange(() => deleteEmployee(employee.id));
+}
+
+form.onreset = () => {
+	editingId = 0;
+};
+
+form.onsubmit = (event) => {
+	event.preventDefault();
+	const data = {
+		name: field("#emp-name").value.trim(),
+		department: field("#emp-department").value as DepartmentName,
+		status: field("#emp-status").value as EmployeeStatus,
+		salary: Number(field("#emp-salary").value),
+	};
+	const old = employees.find((employee) => employee.id === editingId);
+	saveChange(() => (old ? updateEmployee(old.id, { ...old, ...data }) : createEmployee(data)));
+};
 
 async function loadEmployees(): Promise<void> {
 	showMessage("Loading employees...");
