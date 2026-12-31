@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Employee Management</title>
+		<link rel="stylesheet" href="./style.css" />
+		<script type="module" src="./src/script.ts"></script>
+	</head>
+	<body>
+		<main>
+			<h1>Employees</h1>
+			<p id="message" role="status"></p>
+
+			<div class="bar">
+				<label>Search name <input id="search" type="search" /></label>
+				<label
+					>Department
+					<select id="department">
+						<option value="">All</option>
+						<option>IT</option>
+						<option>HR</option>
+						<option>Sales</option>
+					</select>
+				</label>
+				<label
+					>Sort by
+					<select id="sort">
+						<option value="id">ID</option>
+						<option value="name">Name</option>
+						<option value="salary">Salary (low to high)</option>
+					</select>
+				</label>
+			</div>
+
+			<div class="scroll" tabindex="0" role="region" aria-label="Employee table">
+				<table>
+					<caption>
+						Employee directory
+					</caption>
+					<thead>
+						<tr>
+							<th scope="col">ID</th>
+							<th scope="col">Name</th>
+							<th scope="col">Department</th>
+							<th scope="col">Status</th>
+							<th scope="col">Salary (PKR)</th>
+							<th scope="col">City</th>
+							<th scope="col">Actions</th>
+						</tr>
+					</thead>
+					<tbody id="employee-body"></tbody>
+				</table>
+			</div>
+
+			<div class="bar">
+				<button type="button" id="prev">Previous</button>
+				<span id="page-info" aria-live="polite"></span>
+				<button type="button" id="next">Next</button>
+			</div>
+
+			<form class="bar">
+				<label>Name <input id="emp-name" required pattern=".*\S.*" /></label>
+				<label
+					>Department
+					<select id="emp-department">
+						<option>IT</option>
+						<option>HR</option>
+						<option>Sales</option>
+					</select></label
+				>
+				<label
+					>Status
+					<select id="emp-status">
+						<option>Active</option>
+						<option>Inactive</option>
+					</select></label
+				>
+				<label>Salary (PKR) <input id="emp-salary" type="number" min="1" required /></label>
+				<button type="submit">Save</button>
+				<button type="reset">Clear</button>
+			</form>
+		</main>
+	</body>
+</html>
